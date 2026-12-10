@@ -159,6 +159,21 @@ See https://code.djangoproject.com/ticket/33878 */
   --ow-color-dark-fg-quiet: #a3a8b0;
   --ow-overlay-dark-75: rgba(2, 6, 20, 0.75);
 
+  /* Dark Mode Accent Colors, used for status colors and charts.
+     Written as hsl() so all colors share the same saturation (94%) and
+     lightness (58%) and only differ in hue: this keeps them equally
+     strong on the dark background, and the levels can be adjusted for
+     all of them at once. */
+  --ow-color-dark-red: hsl(345 94% 58%);
+  --ow-color-dark-orange: hsl(30 94% 58%);
+  --ow-color-dark-yellow: hsl(55 94% 58%);
+  --ow-color-dark-green: hsl(136 94% 58%);
+  --ow-color-dark-teal: hsl(169 94% 58%);
+  --ow-color-dark-blue: hsl(196 94% 58%);
+  --ow-color-dark-violet: hsl(262 94% 58%);
+  /* Lighter than the others, so it stays distinguishable from red */
+  --ow-color-dark-pink: #f77faf;
+
   /* ========================================
      COMPONENT SEMANTIC VARIABLES (Tier 2)
      ======================================== */
