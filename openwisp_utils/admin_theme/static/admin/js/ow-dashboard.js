@@ -106,7 +106,11 @@
       },
     ];
 
-    Plotly.newPlot(element, [data], layout, options);
+    // Each chart needs its own copy, Plotly keeps using the layout object when
+    // redrawing (e.g. on theme change) and the loop modifies it per chart
+    Plotly.newPlot(element, [data], structuredClone(layout), options);
+    // Dark mode colors and updates on theme changes
+    owChartTheme.register(element);
 
     if (elementsParam[i].query_params.values.length !== 0) {
       element.on("plotly_click", function (data) {
