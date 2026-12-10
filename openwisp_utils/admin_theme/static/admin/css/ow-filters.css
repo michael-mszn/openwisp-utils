@@ -1,9 +1,21 @@
 :root {
   --ow-selected-filter-option-bg: var(--ow-color-primary);
-  --ow-selected-filter-option-text: var(--button-fg);
-  --ow-filter-option-hover-bg: var(--ow-color-primary-light);
-  --ow-filter-option-hover-text: var(--ow-color-primary-dark);
+  --ow-selected-filter-option-text: var(--ow-color-on-primary);
+  --ow-filter-option-hover-bg: var(--ow-color-highlight);
+  --ow-filter-option-hover-text: var(--ow-link-highlighted-hover);
   --ow-active-filter-title: var(--ow-color-primary);
+  --ow-filter-title-text: light-dark(
+    var(--ow-overlay-67-5),
+    var(--ow-color-dark-fg-muted)
+  );
+  --ow-filter-border: light-dark(
+    var(--ow-color-fg-lighter),
+    var(--ow-color-dark-hairline)
+  );
+  --ow-filter-arrow-hover-bg: light-dark(
+    var(--ow-color-fg-lightest),
+    var(--ow-color-dark-raised)
+  );
 }
 
 #changelist .results,
@@ -14,7 +26,7 @@
 #ow-changelist-filter {
   padding: 1.25rem 2.5rem;
   background-color: var(--body-bg);
-  border-bottom: 2px solid var(--ow-color-fg-lighter);
+  border-bottom: 2px solid var(--ow-filter-border);
   display: flex;
   flex-direction: column-reverse;
 }
@@ -80,6 +92,10 @@
   box-sizing: border-box;
   white-space: nowrap;
 }
+/* The filter box shows the focus, a ring would cross the filter title */
+.ow-input-filter .ow-input-filter-field:focus {
+  box-shadow: none;
+}
 .filter-options {
   margin-top: 47px;
   opacity: 0;
@@ -124,7 +140,7 @@
   width: fit-content;
   width: -moz-fit-content;
   background: var(--body-bg);
-  color: var(--ow-overlay-67-5);
+  color: var(--ow-filter-title-text);
   pointer-events: none;
   font-weight: 300;
 }
@@ -223,7 +239,7 @@
 }
 .left-arrow:hover,
 .right-arrow:hover {
-  background-color: var(--ow-color-fg-lightest);
+  background-color: var(--ow-filter-arrow-hover-bg);
 }
 .left-arrow.down,
 .right-arrow.down {

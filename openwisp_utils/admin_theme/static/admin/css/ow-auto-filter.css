@@ -15,7 +15,7 @@
   width: fit-content;
   width: -moz-fit-content;
   background: var(--body-bg);
-  color: var(--ow-overlay-67-5);
+  color: var(--ow-filter-title-text);
   pointer-events: none;
   font-weight: 300;
   transform: translate(10px, -8px);

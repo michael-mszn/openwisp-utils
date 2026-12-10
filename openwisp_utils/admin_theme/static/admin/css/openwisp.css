@@ -22,17 +22,17 @@ See https://code.djangoproject.com/ticket/33878 */
   font-style: normal;
 }
 
-/* VARIABLE DEFINITIONS TO PREVENT DARK MODE */
+/* VARIABLE DEFINITIONS */
 :root {
-  --primary: #79aec8 !important;
+  --primary: light-dark(#79aec8, #264b5d) !important;
   --secondary: #417690 !important;
   --accent: #f5dd5d !important;
   --primary-fg: #fff !important;
 
-  --body-fg: #333 !important;
-  --body-bg: #fff !important;
-  --body-quiet-color: #666 !important;
-  --body-loud-color: #000 !important;
+  --body-fg: light-dark(#333, var(--ow-color-dark-fg)) !important;
+  --body-bg: light-dark(#fff, var(--ow-color-dark-bg)) !important;
+  --body-quiet-color: light-dark(#666, var(--ow-color-dark-fg-muted)) !important;
+  --body-loud-color: light-dark(#000, #fff) !important;
 
   --header-color: #ffc !important;
   --header-branding-color: var(--accent) !important;
@@ -43,30 +43,31 @@ See https://code.djangoproject.com/ticket/33878 */
   --breadcrumbs-link-fg: var(--body-bg) !important;
   --breadcrumbs-bg: var(--primary) !important;
 
-  --link-fg: #447e9b !important;
-  --link-hover-color: #036 !important;
-  --link-selected-fg: #5b80b2 !important;
+  --link-fg: light-dark(#447e9b, #81d4fa) !important;
+  --link-hover-color: light-dark(#036, #4ac1f7) !important;
+  --link-selected-fg: light-dark(#5b80b2, #6f94c6) !important;
 
-  --hairline-color: #e8e8e8 !important;
-  --border-color: #ccc !important;
+  --hairline-color: light-dark(#e8e8e8, var(--ow-color-dark-hairline)) !important;
+  --border-color: light-dark(#ccc, var(--ow-color-dark-border)) !important;
 
-  --error-fg: #ba2121 !important;
+  --error-fg: light-dark(#ba2121, #e35f5f) !important;
 
-  --message-success-bg: #dfd !important;
-  --message-warning-bg: #ffc !important;
-  --message-error-bg: #ffefef !important;
+  --message-success-bg: light-dark(#dfd, #006b1b) !important;
+  --message-warning-bg: light-dark(#ffc, #583305) !important;
+  --message-error-bg: light-dark(#ffefef, #570808) !important;
 
-  --darkened-bg: #f8f8f8 !important; /* A bit darker than --body-bg */
-  --selected-bg: #e4e4e4 !important; /* E.g. selected table cells */
-  --selected-row: #ffc !important;
+  --darkened-bg: light-dark(#f8f8f8, var(--ow-color-dark-surface)) !important;
+  --selected-bg: light-dark(#e4e4e4, var(--ow-color-dark-raised)) !important;
+  --selected-row: light-dark(#ffc, var(--ow-color-highlight)) !important;
 
   --button-fg: #fff !important;
   --button-bg: var(--primary) !important;
   --button-hover-bg: #609ab6 !important;
   --default-button-bg: var(--secondary) !important;
   --default-button-hover-bg: #205067 !important;
-  --close-button-bg: #888 !important; /* Previously #bbb, contrast 1.92 */
-  --close-button-hover-bg: #747474 !important;
+  /* Previously #bbb, contrast 1.92 */
+  --close-button-bg: light-dark(#888, #333) !important;
+  --close-button-hover-bg: light-dark(#747474, #666) !important;
   --delete-button-bg: #ba2121 !important;
   --delete-button-hover-bg: #a41515 !important;
 
@@ -82,9 +83,11 @@ See https://code.djangoproject.com/ticket/33878 */
      ======================================== */
 
   /* Primary Brand Colors */
-  --ow-color-primary: #df5d43;
-  --ow-color-primary-dark: #b31e00;
-  --ow-color-primary-alt: #c74126;
+  --ow-color-primary: light-dark(#df5d43, #ef7f2f);
+  /* Hover shades: darker in light mode, lighter in dark mode */
+  --ow-color-primary-dark: light-dark(#b31e00, #ff9d5c);
+  --ow-color-primary-alt: light-dark(#c74126, #ff9d5c);
+  --ow-color-on-primary: light-dark(var(--ow-color-white), var(--ow-color-dark-bg));
   --ow-color-primary-light: #ffe5e5;
   --ow-color-primary-lighter: #fdf2f2;
 
@@ -106,15 +109,21 @@ See https://code.djangoproject.com/ticket/33878 */
   --ow-color-white: #fff;
 
   /* Special Tones */
-  --ow-color-breadcrumb-text: #8d7d76cf;
+  --ow-color-breadcrumb-text: light-dark(#8d7d76cf, #bdb5b0cf);
 
   /* Highlight/Selection Colors */
-  --ow-color-highlight: var(--ow-color-primary-light);
-  --ow-color-highlight-subtle: var(--ow-color-primary-lighter);
+  --ow-color-highlight: light-dark(
+    var(--ow-color-primary-light),
+    color-mix(in srgb, var(--ow-color-primary) 22%, var(--ow-color-dark-bg))
+  );
+  --ow-color-highlight-subtle: light-dark(
+    var(--ow-color-primary-lighter),
+    color-mix(in srgb, var(--ow-color-primary) 10%, var(--ow-color-dark-bg))
+  );
 
   /* Utility Colors */
-  --ow-color-login-bg: #f4f7f6;
-  --ow-color-scrollbar-track: #f1f1f1;
+  --ow-color-login-bg: light-dark(#f4f7f6, var(--ow-color-dark-bg));
+  --ow-color-scrollbar-track: light-dark(#f1f1f1, var(--ow-color-dark-surface));
 
   /* Overlays (Dark with opacity) */
   --ow-overlay-10: rgba(0, 0, 0, 0.1);
@@ -131,34 +140,56 @@ See https://code.djangoproject.com/ticket/33878 */
 
   /* White Overlay */
   --ow-overlay-light-75: rgba(255, 255, 255, 0.75);
+  --ow-overlay-light-8: rgba(255, 255, 255, 0.08);
+  --ow-overlay-light-30: rgba(255, 255, 255, 0.3);
+  --ow-overlay-light-45: rgba(255, 255, 255, 0.45);
+  --ow-overlay-light-90: rgba(255, 255, 255, 0.9);
+
+  /* Dark Mode Colors, based on the dark mode of the OpenWISP documentation */
+  --ow-color-dark-bg: #020614;
+  --ow-color-dark-surface: #0d111d;
+  --ow-color-dark-raised: #1f2128;
+  --ow-color-dark-raised-hover: #2c2c2c;
+  --ow-color-dark-hairline: #1f2430;
+  --ow-color-dark-border: #353a45;
+  --ow-color-dark-btn: #4a4f5a;
+  --ow-color-dark-btn-hover: #5c6270;
+  --ow-color-dark-fg: #e0e0e0;
+  --ow-color-dark-fg-muted: #c4c4c4;
+  --ow-color-dark-fg-quiet: #a3a8b0;
+  --ow-overlay-dark-75: rgba(2, 6, 20, 0.75);
 
   /* ========================================
      COMPONENT SEMANTIC VARIABLES (Tier 2)
      ======================================== */
 
   /* === LINKS === */
-  --ow-link-color: var(--ow-color-fg-dark);
-  --ow-link-hover: var(--ow-color-black);
+  --ow-link-color: light-dark(var(--ow-color-fg-dark), var(--ow-color-dark-fg-muted));
+  --ow-link-hover: light-dark(var(--ow-color-black), var(--ow-color-white));
   --ow-link-highlighted: var(--ow-color-primary);
   --ow-link-highlighted-hover: var(--ow-color-primary-dark);
 
   /* === BUTTONS === */
-  --ow-btn-default-bg: var(--ow-color-fg-darker);
+  --ow-btn-default-bg: light-dark(var(--ow-color-fg-darker), var(--ow-color-dark-btn));
   --ow-btn-default-text: var(--ow-color-white);
-  --ow-btn-default-hover: var(--ow-overlay-gray-70);
+  --ow-btn-default-hover: light-dark(
+    var(--ow-overlay-gray-70),
+    var(--ow-color-dark-btn-hover)
+  );
 
-  --ow-btn-danger-bg: #df5d43;
-  --ow-btn-danger-text: var(--button-fg);
-  --ow-btn-danger-hover: #b31e00;
+  --ow-btn-danger-bg: var(--ow-color-primary);
+  --ow-btn-danger-text: var(--ow-color-on-primary);
+  --ow-btn-danger-hover: var(--ow-color-primary-dark);
 
   --ow-btn-success-bg: var(--ow-color-success);
   --ow-btn-success-text: var(--ow-color-white);
+  --ow-btn-success-hover: color-mix(in srgb, var(--ow-btn-success-bg) 80%, white);
 
   /* === MENU/NAVIGATION === */
-  --ow-menu-bg: var(--ow-color-fg-ghost);
-  --ow-menu-separator: var(--ow-overlay-7-5);
-  --ow-menu-link-text: var(--ow-color-fg-dark);
-  --ow-menu-sublink-text: var(--ow-overlay-67-5);
+  --ow-menu-bg: light-dark(var(--ow-color-fg-ghost), var(--ow-color-dark-surface));
+  --ow-menu-separator: light-dark(var(--ow-overlay-7-5), var(--ow-overlay-light-8));
+  --ow-menu-link-text: light-dark(var(--ow-color-fg-dark), var(--ow-color-dark-fg));
+  --ow-menu-sublink-text: light-dark(var(--ow-overlay-67-5), var(--ow-color-dark-fg));
   --ow-menu-link-hover-bg: var(--ow-color-highlight);
   --ow-menu-link-hover-text: var(--ow-color-primary);
   --ow-menu-sublink-hover: var(--ow-color-primary-alt);
@@ -167,10 +198,10 @@ See https://code.djangoproject.com/ticket/33878 */
   --ow-menu-link-active-text: var(--ow-color-primary);
   --ow-menu-group-active-bg: var(--ow-color-highlight-subtle);
   --ow-menu-group-active-text: var(--ow-color-primary);
-  --ow-menu-dropdown-bg: var(--ow-color-white);
-  --ow-menu-toggle-bg: var(--ow-overlay-25);
+  --ow-menu-dropdown-bg: light-dark(var(--ow-color-white), var(--ow-color-dark-raised));
+  --ow-menu-toggle-bg: light-dark(var(--ow-overlay-25), var(--ow-overlay-light-30));
   --ow-menu-toggle-icon: var(--ow-color-white);
-  --ow-menu-toggle-hover: var(--ow-overlay-60);
+  --ow-menu-toggle-hover: light-dark(var(--ow-overlay-60), var(--ow-overlay-light-45));
   --ow-menu-backdrop: var(--ow-overlay-10);
   --ow-menu-tooltip-bg: var(--ow-color-fg-dark);
   --ow-menu-tooltip-text: var(--ow-color-white);
@@ -180,8 +211,8 @@ See https://code.djangoproject.com/ticket/33878 */
 
   /* === CALENDAR/DATE PICKER === */
   --ow-calendar-header-bg: var(--ow-color-primary);
-  --ow-calendar-header-text: var(--ow-color-white);
-  --ow-calendar-bg: var(--ow-color-fg-light);
+  --ow-calendar-header-text: var(--ow-color-on-primary);
+  --ow-calendar-bg: light-dark(var(--ow-color-fg-light), var(--ow-color-dark-raised));
   --ow-calendar-nav-bg: var(--ow-overlay-light-75);
   --ow-calendar-nav-hover: var(--ow-color-white);
   --ow-calendar-selected-bg: var(--ow-color-highlight);
@@ -192,45 +223,56 @@ See https://code.djangoproject.com/ticket/33878 */
 
   /* === PAGINATION === */
   --ow-paginator-bg: var(--ow-color-primary);
-  --ow-paginator-text: var(--button-fg);
+  --ow-paginator-text: var(--ow-color-on-primary);
   --ow-paginator-hover: var(--ow-color-primary-dark);
   --ow-paginator-border-color: color-mix(in srgb, var(--ow-paginator-bg), white 30%);
   --ow-paginator-showall-text: var(--ow-color-primary);
   --ow-paginator-showall-hover: var(--ow-color-primary-dark);
 
   /* === ACCOUNT MENU === */
-  --ow-account-text: var(--ow-color-fg-dark);
+  --ow-account-text: light-dark(var(--ow-color-fg-dark), var(--ow-color-dark-fg-muted));
   --ow-account-hover: var(--ow-color-primary);
-  --ow-account-icon: var(--ow-color-fg-dark);
+  --ow-account-icon: light-dark(var(--ow-color-fg-dark), var(--ow-color-dark-fg-muted));
   --ow-account-icon-hover: var(--ow-color-primary);
-  --ow-account-menu-bg: var(--ow-color-white);
-  --ow-account-menu-separator: var(--ow-color-fg-lighter);
+  --ow-account-menu-bg: light-dark(var(--ow-color-white), var(--ow-color-dark-raised));
+  --ow-account-menu-separator: light-dark(
+    var(--ow-color-fg-lighter),
+    var(--ow-color-dark-border)
+  );
 
   /* === FORMS === */
-  --ow-form-label: var(--ow-color-fg-darkest);
-  --ow-form-help-text: var(--ow-overlay-45);
-  --ow-form-readonly-border: var(--ow-overlay-5);
-  --ow-form-readonly-bg: var(--ow-overlay-7);
-  --ow-form-input-bg: var(--ow-color-white);
-  --ow-form-input-border: var(--ow-overlay-40);
+  --ow-form-label: light-dark(var(--ow-color-fg-darkest), var(--ow-color-dark-fg));
+  --ow-form-help-text: light-dark(var(--ow-overlay-45), var(--ow-color-dark-fg-quiet));
+  --ow-form-readonly-border: light-dark(var(--ow-overlay-5), var(--ow-overlay-light-8));
+  --ow-form-readonly-bg: light-dark(var(--ow-overlay-7), var(--ow-overlay-light-8));
+  --ow-form-input-bg: light-dark(var(--ow-color-white), var(--ow-color-dark-raised));
+  --ow-form-input-border: light-dark(var(--ow-overlay-40), var(--ow-overlay-light-30));
+  --ow-form-input-focus: var(--ow-color-primary);
+  --ow-form-dropdown-border: light-dark(#aaa, var(--ow-color-dark-btn));
 
   /* === BREADCRUMBS === */
-  --ow-breadcrumb-bg: var(--ow-color-white);
+  --ow-breadcrumb-bg: light-dark(var(--ow-color-white), var(--ow-color-dark-bg));
   --ow-breadcrumb-text: var(--ow-color-breadcrumb-text);
-  --ow-breadcrumb-border: var(--ow-color-fg-lighter);
+  --ow-breadcrumb-border: light-dark(
+    var(--ow-color-fg-lighter),
+    var(--ow-color-dark-hairline)
+  );
 
   /* === MODULES/SECTIONS === */
-  --ow-module-bg: var(--ow-color-fg-lightest);
-  --ow-module-text: var(--ow-color-fg-darker);
+  --ow-module-bg: light-dark(var(--ow-color-fg-lightest), var(--ow-color-dark-surface));
+  --ow-module-text: light-dark(var(--ow-color-fg-darker), var(--ow-color-dark-fg));
 
   /* === OVERLAYS & MODALS === */
-  --ow-overlay-bg: var(--ow-overlay-light-75);
-  --ow-loading-spinner-bg: var(--ow-overlay-90);
-  --ow-selector-chosen-bg: var(--ow-overlay-60);
+  --ow-overlay-bg: light-dark(var(--ow-overlay-light-75), var(--ow-overlay-dark-75));
+  --ow-loading-spinner-bg: light-dark(var(--ow-overlay-90), var(--ow-overlay-light-90));
+  --ow-selector-chosen-bg: light-dark(var(--ow-overlay-60), var(--ow-color-dark-btn));
 
   /* === SCROLLBAR === */
   --ow-scrollbar-thumb: var(--ow-color-fg-dark);
-  --ow-scrollbar-thumb-hover: var(--ow-color-fg-darker);
+  --ow-scrollbar-thumb-hover: light-dark(
+    var(--ow-color-fg-darker),
+    var(--ow-color-fg-medium)
+  );
   --ow-scrollbar-track: var(--ow-color-scrollbar-track);
 
   /* === LOGIN PAGE === */
@@ -238,16 +280,25 @@ See https://code.djangoproject.com/ticket/33878 */
   --ow-login-shadow: var(--ow-color-login-bg);
 
   /* === MISC === */
-  --ow-toggle-btn-bg: var(--ow-color-white);
+  --ow-toggle-btn-bg: light-dark(var(--ow-color-white), var(--ow-color-dark-raised));
   --ow-toggle-btn-hover-bg: var(--darkened-bg);
-  --ow-option-container-bg: var(--ow-color-fg-light);
-  --ow-option-container-text: var(--ow-color-fg-darker);
+  --ow-option-container-bg: light-dark(
+    var(--ow-color-fg-light),
+    var(--ow-color-dark-raised)
+  );
+  --ow-option-container-text: light-dark(
+    var(--ow-color-fg-darker),
+    var(--ow-color-dark-fg)
+  );
   --ow-option-hover-bg: var(--ow-color-primary);
-  --ow-option-hover-text: var(--ow-color-white);
-  --ow-hamburger-bg: var(--ow-color-white);
-  --ow-hamburger-hover: var(--ow-color-fg-light);
+  --ow-option-hover-text: var(--ow-color-on-primary);
+  --ow-hamburger-bg: light-dark(var(--ow-color-white), var(--ow-color-dark-raised));
+  --ow-hamburger-hover: light-dark(
+    var(--ow-color-fg-light),
+    var(--ow-color-dark-raised-hover)
+  );
   --ow-selector-chosen-text: var(--ow-color-white);
-  --ow-stacked-inline-helptext-bg: #ffe5e5;
+  --ow-stacked-inline-helptext-bg: var(--ow-color-highlight);
 }
 body {
   min-width: 320px;
@@ -473,6 +524,25 @@ textarea,
   padding: 8px 12px;
   box-sizing: border-box;
 }
+/* Replaces Django's focus border and the browser's default focus ring
+   with a 2px ring in the primary color */
+input:not([type]):focus,
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+input[type="number"]:focus,
+input[type="tel"]:focus,
+textarea:focus,
+select:focus,
+.vTextField:focus,
+.actions select:focus,
+#changelist #toolbar #searchbar:focus,
+.select2-container .select2-dropdown .select2-search__field:focus {
+  outline: 0 none;
+  border-color: var(--ow-form-input-focus);
+  box-shadow: 0 0 0 1px var(--ow-form-input-focus);
+}
 .aligned label {
   float: left;
 }
@@ -559,6 +629,10 @@ select {
 }
 .select2-results__option {
   padding: 10px 12px !important;
+}
+.select2-container .select2-dropdown {
+  background-color: var(--body-bg);
+  border-color: var(--ow-form-dropdown-border);
 }
 .select2-search--dropdown .select2-search__field {
   border: 1px solid var(--ow-form-input-border);
@@ -868,7 +942,7 @@ div#changelist .actions .button {
 }
 div#changelist .actions .button:hover,
 div#toolbar form input[type="submit"]:hover {
-  opacity: 0.7;
+  background: var(--ow-btn-default-hover);
   border-color: var(--ow-btn-default-bg);
 }
 .object-tools a,
@@ -950,7 +1024,7 @@ input[type="button"]:hover,
 #main .submit-row .default:hover,
 #main .submit-row .default:active,
 #main .submit-row .default:focus {
-  opacity: 0.8;
+  background: var(--ow-btn-success-hover) !important;
   outline: 0 none;
 }
 #main .submit-row input {
@@ -1048,8 +1122,11 @@ input[type="button"]:hover,
   mask-size: 1.375rem;
   mask-repeat: no-repeat;
 }
+.ow-theme-toggle:focus:not(:focus-visible, :hover) {
+  background: var(--ow-toggle-btn-bg);
+}
 .ow-theme-toggle:hover span,
-.ow-theme-toggle:focus span {
+.ow-theme-toggle:focus-visible span {
   background: var(--ow-account-icon-hover);
 }
 /*"auto" follows the OS dark mode preferences. */
@@ -1312,9 +1389,11 @@ ul.timelist a {
 }
 div.calendar td a:hover,
 div.calendar td.selected a,
-ul.timelist a:hover {
+ul.timelist a:hover,
+ul.timelist a:focus {
   background: var(--ow-calendar-selected-bg);
   color: var(--ow-calendar-selected-text);
+  outline: 0 none;
 }
 .calendarbox a.calendarnav-previous {
   mask: url(../../ui/openwisp/images/calender-prev.svg) no-repeat center;
@@ -1332,7 +1411,9 @@ ul.timelist a:hover {
   mask-size: inherit !important;
   -webkit-mask-size: inherit !important;
 }
-ul.timelist,
+ul.timelist {
+  background: var(--body-bg);
+}
 div.calendarbox .calendarnav-next:focus,
 div.calendarbox .calendarnav-next:hover,
 .calendarbox .calendarnav-previous:focus,
@@ -1894,10 +1975,10 @@ h1#site-name {
   box-shadow: none;
 }
 body.login {
-  background: #f4f7f6;
+  background: var(--ow-login-bg);
 }
 .login #container {
-  box-shadow: 0px 0px 6px #f4f7f6;
+  box-shadow: 0px 0px 6px var(--ow-login-shadow);
   width: 31em !important;
 }
 .hide {
