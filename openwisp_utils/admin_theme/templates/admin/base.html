@@ -3,7 +3,13 @@
 <html lang="{{ LANGUAGE_CODE|default:"en-us" }}" dir="{{ LANGUAGE_BIDI|yesno:'rtl,ltr,auto' }}">
 <head>
 <title>{% block title %}{% endblock %}</title>
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" type="text/css" href="{% block stylesheet %}{% static "admin/css/base.css" %}{% endblock %}">
+{% block dark-mode-vars %}
+  <link rel="stylesheet" type="text/css" href="{% static "admin/css/dark_mode.css" %}">
+  <script src="{% static "admin/js/theme.js" %}"></script>
+  <script src="{% static "admin/js/ow-theme-toggle.js" %}" defer></script>
+{% endblock %}
 {% if not is_popup and is_nav_sidebar_enabled %}
   <link rel="stylesheet" type="text/css" href="{% static "admin/css/nav_sidebar.css" %}">
   <script src="{% static 'admin/js/nav_sidebar.js' %}" defer></script>
@@ -43,6 +49,7 @@
         {% block nav-global %}{% endblock %}
         {% if user.is_authenticated and user.is_staff %}
           <div id="ow-user-tools">
+          {% include "admin/theme_toggle.html" %}
           {% block user-tools %}{% endblock  %}
           </div>
         {% else %}
