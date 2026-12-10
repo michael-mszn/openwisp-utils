@@ -299,6 +299,10 @@ See https://code.djangoproject.com/ticket/33878 */
   );
   --ow-selector-chosen-text: var(--ow-color-white);
   --ow-stacked-inline-helptext-bg: var(--ow-color-highlight);
+
+  /* === LOGO === */
+  --ow-logo: url(../../ui/openwisp/images/openwisp-logo-black.svg);
+  --ow-logo-small: url(../../ui/openwisp/images/openwisp-logo-small.svg);
 }
 body {
   min-width: 320px;
@@ -1145,6 +1149,17 @@ html[data-theme="dark"] .ow-theme-icon-dark {
     display: block;
   }
 }
+/* Images can't use light-dark(), so the logos are switched with selectors */
+html[data-theme="dark"] {
+  --ow-logo: url(../../ui/openwisp/images/openwisp-logo-white.svg);
+  --ow-logo-small: url(../../ui/openwisp/images/openwisp-logo-small-dark.svg);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="auto"] {
+    --ow-logo: url(../../ui/openwisp/images/openwisp-logo-white.svg);
+    --ow-logo-small: url(../../ui/openwisp/images/openwisp-logo-small-dark.svg);
+  }
+}
 .account-button:hover,
 .account-button:focus {
   color: var(--ow-account-hover);
@@ -1239,8 +1254,7 @@ html[data-theme="dark"] .ow-theme-icon-dark {
   margin-left: 2.5rem;
   width: 150px;
   height: 86px;
-  background: url(../../../static/ui/openwisp/images/openwisp-logo-black.svg) no-repeat
-    scroll 0 50%/100%;
+  background: var(--ow-logo) no-repeat scroll 0 50%/100%;
 }
 
 /* Fix for object tools */
@@ -1715,8 +1729,7 @@ h1#site-name {
   width: 165px;
   height: 95px;
   margin: auto;
-  background: url(../../../static/ui/openwisp/images/openwisp-logo-black.svg) no-repeat
-    scroll 0 50%/100%;
+  background: var(--ow-logo) no-repeat scroll 0 50%/100%;
   text-indent: -2000px;
 }
 #main-content.m-0 {
@@ -1927,8 +1940,7 @@ h1#site-name {
   #site-name a {
     width: 2.5rem;
     height: 2.5rem;
-    background: url(../../../static/ui/openwisp/images/openwisp-logo-small.svg)
-      no-repeat center;
+    background: var(--ow-logo-small) no-repeat center;
   }
   .hamburger {
     padding: 0.813rem 1rem;
@@ -1996,8 +2008,7 @@ body.login {
   display: block;
 }
 .login #site-name a {
-  background: url(../../../static/ui/openwisp/images/openwisp-logo-black.svg) no-repeat
-    scroll 0 50%/100%;
+  background: var(--ow-logo) no-repeat scroll 0 50%/100%;
   text-indent: -2000px;
   width: 150px;
   height: 86px;
