@@ -75,7 +75,7 @@ See https://code.djangoproject.com/ticket/33878 */
   --object-tools-hover-bg: var(--close-button-hover-bg) !important;
   --font-family-primary:
     "Roboto", "Lucida Grande", "DejaVu Sans", "Bitstream Vera Sans", Verdana, Arial,
-    sans-serif;
+    sans-serif !important;
 
   /* ========================================
      OPENWISP BASE COLOR PALETTE (Tier 1)
@@ -1035,6 +1035,39 @@ input[type="button"]:hover,
 .account {
   position: relative;
 }
+
+.ow-theme-toggle {
+  margin-right: 0.625rem;
+}
+.ow-theme-toggle span {
+  height: 1.375rem;
+  width: 1.375rem;
+  background: var(--ow-account-icon);
+  -webkit-mask-size: 1.375rem;
+  -webkit-mask-repeat: no-repeat;
+  mask-size: 1.375rem;
+  mask-repeat: no-repeat;
+}
+.ow-theme-toggle:hover span,
+.ow-theme-toggle:focus span {
+  background: var(--ow-account-icon-hover);
+}
+/*"auto" follows the OS dark mode preferences. */
+.ow-theme-icon-dark,
+html[data-theme="dark"] .ow-theme-icon-light {
+  display: none;
+}
+html[data-theme="dark"] .ow-theme-icon-dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="auto"] .ow-theme-icon-light {
+    display: none;
+  }
+  html[data-theme="auto"] .ow-theme-icon-dark {
+    display: block;
+  }
+}
 .account-button:hover,
 .account-button:focus {
   color: var(--ow-account-hover);
@@ -1945,6 +1978,14 @@ body::-webkit-scrollbar {
 .logout {
   mask-image: url(../../ui/openwisp/images/logout.svg);
   -webkit-mask-image: url(../../ui/openwisp/images/logout.svg);
+}
+.ow-theme-icon-light {
+  mask-image: url(../../ui/openwisp/images/sun.svg);
+  -webkit-mask-image: url(../../ui/openwisp/images/sun.svg);
+}
+.ow-theme-icon-dark {
+  mask-image: url(../../ui/openwisp/images/moon.svg);
+  -webkit-mask-image: url(../../ui/openwisp/images/moon.svg);
 }
 .ow-help {
   mask-image: url(../../ui/openwisp/images/help.svg);
