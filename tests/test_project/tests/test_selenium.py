@@ -618,6 +618,8 @@ class TestInputFilters(SeleniumTestMixin, CreateMixin, ChannelsLiveServerTestCas
 
 @tag("selenium_tests")
 class TestDashboardCharts(SeleniumTestMixin, CreateMixin, ChannelsLiveServerTestCase):
+    shelf_model = Shelf
+
     def setUp(self):
         super().setUp()
         self.web_driver.set_window_size(1600, 768)
@@ -632,6 +634,115 @@ class TestDashboardCharts(SeleniumTestMixin, CreateMixin, ChannelsLiveServerTest
             ".operator-project-distribution .annotation-text tspan",
         )
         self.assertEqual(annotation_text.text, "0")
+
+    def test_charts_follow_theme(self):
+        self._create_shelf(books_type="HORROR")
+        self.login()
+        url = reverse("admin:index")
+        self.open(url)
+        self.web_driver.execute_script("localStorage.setItem('theme', 'light')")
+        self.open(url)
+        self.wait_for_visibility(By.CSS_SELECTOR, ".shelf-books-type .slice")
+
+        def get_charts():
+            return self.web_driver.execute_script("""
+                const resolve = (color) => {
+                    const probe = document.createElement("span");
+                    probe.style.color = color;
+                    document.getElementById("plot-container").appendChild(probe);
+                    const value = getComputedStyle(probe).color;
+                    probe.remove();
+                    return value;
+                };
+                const chart = document.querySelector(".shelf-books-type");
+                return {
+                    titles: [...document.querySelectorAll("#plot-container .gtitle")]
+                        .map((title) => title.textContent),
+                    titleColor: getComputedStyle(chart.querySelector(".gtitle")).fill,
+                    sliceColor: chart.querySelector(".slice path.surface").style.fill,
+                    textColor: resolve("var(--ow-chart-text)"),
+                    darkRed: resolve("var(--ow-color-dark-red)"),
+                };
+                """)
+
+        light = get_charts()
+        self.find_element(By.CSS_SELECTOR, ".ow-theme-toggle").click()
+        dark = get_charts()
+        with self.subTest("Configured colors"):
+            self.assertEqual(light["sliceColor"], "rgb(255, 0, 0)")
+            self.assertEqual(dark["sliceColor"], dark["darkRed"])
+
+        with self.subTest("Text color"):
+            self.assertEqual(light["titleColor"], light["textColor"])
+            self.assertEqual(dark["titleColor"], dark["textColor"])
+            self.assertNotEqual(dark["titleColor"], light["titleColor"])
+
+        with self.subTest("Titles"):
+            self.assertEqual(
+                dark["titles"],
+                light["titles"],
+                "Each chart must keep its own title after the theme changes",
+            )
+
+
+@tag("selenium_tests")
+class TestDarkMode(SeleniumTestMixin, ChannelsLiveServerTestCase):
+    def test_theme_toggle(self):
+        url = reverse("admin:index")
+        self.login()
+        self.open(url)
+        self.web_driver.execute_script("localStorage.removeItem('theme')")
+        self.open(url)
+
+        def get_theme():
+            return self.web_driver.execute_script("""
+                const toggle = document.querySelector(".ow-theme-toggle");
+                const logo = document.querySelector("#site-name a");
+                return {
+                    theme: document.documentElement.dataset.theme,
+                    stored: localStorage.getItem("theme"),
+                    background: getComputedStyle(document.body).backgroundColor,
+                    pressed: toggle.getAttribute("aria-pressed"),
+                    logo: getComputedStyle(logo).backgroundImage,
+                };
+                """)
+
+        auto_theme = get_theme()
+        os_dark = self.web_driver.execute_script(
+            "return matchMedia('(prefers-color-scheme: dark)').matches"
+        )
+        self.web_driver.execute_script("localStorage.setItem('theme', 'light')")
+        self.open(url)
+        light_background = get_theme()["background"]
+        with self.subTest("Follows the operating system without a stored theme"):
+            self.assertEqual(auto_theme["theme"], "auto")
+            if os_dark:
+                self.assertNotEqual(auto_theme["background"], light_background)
+            else:
+                self.assertEqual(auto_theme["background"], light_background)
+
+        with self.subTest("Switches to dark mode"):
+            self.find_element(By.CSS_SELECTOR, ".ow-theme-toggle").click()
+            theme = get_theme()
+            self.assertEqual(theme["theme"], "dark")
+            self.assertEqual(theme["stored"], "dark")
+            self.assertNotEqual(theme["background"], light_background)
+            self.assertEqual(theme["pressed"], "true")
+            self.assertIn("openwisp-logo-white.svg", theme["logo"])
+
+        with self.subTest("Keeps the stored theme after a reload"):
+            self.open(url)
+            self.assertEqual(get_theme()["theme"], "dark")
+
+        with self.subTest("Switches back to light mode"):
+            self.find_element(By.CSS_SELECTOR, ".ow-theme-toggle").click()
+            theme = get_theme()
+            self.assertEqual(theme["theme"], "light")
+            self.assertEqual(theme["stored"], "light")
+            self.assertEqual(theme["background"], light_background)
+            self.assertEqual(theme["pressed"], "false")
+            self.assertIn("openwisp-logo-black.svg", theme["logo"])
+        self.assert_no_browser_errors()
 
 
 @tag("selenium_tests")
