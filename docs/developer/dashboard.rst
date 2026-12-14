@@ -117,6 +117,8 @@ Code example:
 An ``ImproperlyConfigured`` exception is raised the specified dashboard
 template is not registered.
 
+.. _utils_dashboard_charts:
+
 ``register_dashboard_chart``
 ----------------------------
 
@@ -148,6 +150,13 @@ Following properties can be configured for each chart ``config``:
                  for supported properties.
 ``colors``       An **optional** ``dict`` which can be used to define
                  colors for each distinct value shown in the pie charts.
+                 In :ref:`dark mode <utils_admin_theme_dark_mode>`, common
+                 colors (e.g. ``red``, ``green`` and Plotly's default
+                 colors) are replaced by matching dark mode colors. Other
+                 colors are shown as configured, unless a dark mode color
+                 is added for them with
+                 ``owChartTheme.addNewDarkColors()``, see :ref:`dark mode
+                 <utils_admin_theme_dark_mode>`.
 ``labels``       An **optional** ``dict`` which can be used to define
                  translatable strings for each distinct value shown in the
                  pie charts. Can be used also to provide fallback human

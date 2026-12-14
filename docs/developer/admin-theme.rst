@@ -286,3 +286,70 @@ Similarly, you can customize the HTML of the template by overriding the
 ``body`` block. See `email_template.html
 <https://github.com/openwisp/openwisp-utils/blob/master/openwisp_utils/admin_theme/templates/openwisp_utils/email_template.html>`_
 for reference implementation.
+
+.. _utils_admin_theme_dark_mode:
+
+Dark Mode
+---------
+
+The admin theme has a light and a dark mode. A toggle next to the account
+button switches between them. Until a user picks a mode, the operating
+system preference is followed.
+
+The choice is stored in the browser (``localStorage``), so it applies per
+browser, not per user account. It is kept after logging out, but another
+browser or device starts with the operating system preference again. The
+stored choice is applied before the page is rendered, which avoids a flash
+of the light mode when loading pages in dark mode.
+
+Colors are defined as CSS variables in ``openwisp.css`` using the
+`light-dark()
+<https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark>`_
+CSS function. Custom CSS supplied via :ref:`OPENWISP_ADMIN_THEME_LINKS
+<openwisp_admin_theme_links>` should define its colors in the same way,
+for example:
+
+.. code-block:: css
+
+    :root {
+        --custom-panel-bg: light-dark(#ffffff, var(--ow-color-dark-surface));
+        --custom-status-ok: light-dark(#498b26, var(--ow-color-dark-green));
+    }
+
+For status colors, the ``--ow-color-dark-*`` variables provide accent
+colors which are readable on the dark background.
+
+``light-dark()`` only accepts colors. Images are switched with selectors
+instead:
+
+.. code-block:: css
+
+    html[data-theme="dark"] {
+        --custom-logo: url(custom-logo-light.svg);
+    }
+    @media (prefers-color-scheme: dark) {
+        html[data-theme="auto"] {
+            --custom-logo: url(custom-logo-light.svg);
+        }
+    }
+
+Colors of :ref:`dashboard charts <utils_dashboard_charts>` are adapted to
+the dark mode as well, see the ``colors`` property described there. Other
+Plotly charts in the admin can get the same behavior with
+``owChartTheme``, which ``ow-chart-theme.js`` provides on all admin pages:
+
+.. code-block:: javascript
+
+    Plotly.newPlot(element, data, layout);
+    // Transparent background, text and grid colors of the theme and dark
+    // mode colors, updated when the theme changes
+    owChartTheme.register(element);
+
+    // Dark mode colors for further chart colors, given as the name of a
+    // --ow-color-<name> variable of openwisp.css
+    owChartTheme.addNewDarkColors({"#00aaff": "dark-blue"});
+
+Chart colors without a dark mode color are shown as configured.
+
+The email template, the API documentation and the browsable API are not
+part of the admin theme and are not affected by the dark mode.
